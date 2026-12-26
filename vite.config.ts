@@ -5,6 +5,9 @@ export default defineConfig({
   // Publicado em https://lynthz.github.io/portfolio/
   base: '/portfolio/',
   plugins: [react()],
-  // O chunk do Three.js (carregado sob demanda) passa de 500 kB sem compressão; o inicial fica bem abaixo.
-  build: { chunkSizeWarningLimit: 1100 },
+  build: {
+    // O chunk do Three.js (carregado sob demanda) passa de 500 kB sem compressão; o inicial fica bem abaixo.
+    chunkSizeWarningLimit: 1100,
+    rolldownOptions: { input: ['index.html', 'cidade/index.html'] },
+  },
 });

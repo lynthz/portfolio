@@ -1,0 +1,250 @@
+@font-face {
+  font-family: 'Saira Variable';
+  src: url('@fontsource-variable/saira/files/saira-latin-wdth-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --noite: #071015;
+  --claro: #f2f5f1;
+  --coral: #ff5a52;
+  --margem: clamp(1.25rem, 6vw, 6rem);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--noite);
+  color: var(--claro);
+  font:
+    400 1.125rem/1.5 'Saira Variable',
+    'Arial Narrow',
+    sans-serif;
+}
+
+#cena,
+#veu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#veu {
+  pointer-events: none;
+}
+
+/* Sombra atrás do texto, do lado em que ele está. */
+#veu::before,
+#veu::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(4 10 14 / 0.86), rgb(4 10 14 / 0.5) 32%, transparent 58%);
+  opacity: calc(1 - var(--direita, 0));
+}
+
+#veu::after {
+  transform: scaleX(-1);
+  opacity: var(--direita, 0);
+}
+
+header {
+  position: fixed;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding: 0.75rem var(--margem);
+  padding-bottom: 2rem;
+  background: linear-gradient(rgb(4 10 14 / 0.96) 45%, transparent);
+  pointer-events: none;
+}
+
+header a {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+header a:hover {
+  color: var(--coral);
+}
+
+.marca {
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: clamp(0.9rem, 2.4vw, 2rem);
+}
+
+main {
+  position: relative;
+}
+
+section {
+  height: 200vh;
+  height: 200lvh;
+  padding-inline: var(--margem);
+}
+
+section:last-child {
+  height: 100vh;
+  height: 100lvh;
+}
+
+article {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.25rem;
+  width: min(100%, 31rem);
+  height: 100vh;
+  height: 100svh;
+}
+
+[data-lado='direita'] article {
+  margin-left: auto;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  text-shadow: 0 0 1.5rem rgb(4 10 14 / 0.8);
+}
+
+h1,
+h2 {
+  font-stretch: 62%;
+  font-weight: 800;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(3.75rem, 9.5vw, 8.5rem);
+}
+
+h2 {
+  font-size: clamp(2.75rem, 6vw, 5rem);
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding-block: 0.3rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-stretch: 85%;
+}
+
+article a:not(.botao) {
+  color: inherit;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+#contato p:not(.links) {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  background: var(--coral);
+  color: #190303;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+.botao:hover {
+  background: var(--claro);
+}
+
+:focus-visible {
+  outline: 3px solid var(--claro);
+  outline-offset: 4px;
+}
+
+/* Tela em pé: a cena fica em cima e o texto embaixo. */
+@media (max-aspect-ratio: 1/1) {
+  #veu::before {
+    background: linear-gradient(
+      0deg,
+      rgb(4 10 14 / 0.94) 25%,
+      rgb(4 10 14 / 0.65) 48%,
+      transparent 72%
+    );
+    opacity: 1;
+  }
+
+  #veu::after {
+    display: none;
+  }
+
+  article,
+  [data-lado='direita'] article {
+    justify-content: flex-end;
+    width: min(100%, 38rem);
+    margin-left: 0;
+    padding-bottom: 2.5rem;
+    gap: 0.9rem;
+  }
+
+  li {
+    font-size: 1.0625rem;
+    padding-block: 0.15rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .marca {
+    display: none;
+  }
+
+  nav {
+    flex: 1;
+    justify-content: space-between;
+    font-size: 1rem;
+  }
+}

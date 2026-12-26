@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luiz Ongaro na cidade</title>
+    <meta
+      name="description"
+      content="Luiz Otávio Ongaro: segurança da informação, programas e servidores, em uma cidade 3D."
+    />
+    <meta
+      name="claude:search"
+      content="Portfólio 3D de Luiz Otávio Ongaro. Ao rolar a página, a câmera atravessa uma São Paulo cyberpunk chuvosa e passa por segurança, programação, servidores e contato."
+    />
+    <meta name="theme-color" content="#071015" />
+  </head>
+  <body>
+    <canvas id="cena" aria-hidden="true"></canvas>
+    <div id="veu" aria-hidden="true"></div>
+    <header>
+      <a class="marca" href="#inicio">Luiz Ongaro</a>
+      <nav aria-label="Seções">
+        <a href="#seguranca">Segurança</a>
+        <a href="#programas">Programas</a>
+        <a href="#servidores">Servidores</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+    <main>
+      <section id="inicio">
+        <article>
+          <h1>Luiz Otávio Ongaro</h1>
+          <p>
+            Cuido de segurança, escrevo programas e mantenho servidores no ar. De São Paulo, Brasil.
+          </p>
+          <a class="botao" href="#seguranca">Entrar na cidade</a>
+        </article>
+      </section>
+      <section id="seguranca" data-lado="direita">
+        <article>
+          <h2>Segurança da informação</h2>
+          <p>
+            Estudo na Fatec Americana, com formatura em julho de 2028. No trabalho, aplico isso
+            todos os dias.
+          </p>
+          <ul>
+            <li>Regras de acesso separadas por cliente</li>
+            <li>Redes privadas com Tailscale</li>
+            <li>Controle de sites por DNS</li>
+            <li>Central de backups própria</li>
+          </ul>
+        </article>
+      </section>
+      <section id="programas" data-lado="direita">
+        <article>
+          <h2>Programas que vão para produção</h2>
+          <p>
+            Desenvolvedor na MDO Prime desde janeiro de 2024, com cinco produtos em produção. Também
+            sou fundador da <a href="https://svulks.xyz">Svulks</a>, empresa de criação de software.
+          </p>
+          <ul>
+            <li>Agentes de IA e automações</li>
+            <li>Acesso e suporte remoto</li>
+            <li>E-commerce com pagamentos</li>
+          </ul>
+        </article>
+      </section>
+      <section id="servidores">
+        <article>
+          <h2>Servidores e infraestrutura</h2>
+          <p>Além de programar, respondo pelas máquinas e pela rede onde tudo roda.</p>
+          <ul>
+            <li>Linux e virtualização com KVM e Proxmox</li>
+            <li>Deploy com Docker e Coolify</li>
+            <li>Active Directory e arquivos com Samba</li>
+            <li>Suporte à operação e aos clientes</li>
+          </ul>
+        </article>
+      </section>
+      <section id="contato">
+        <article>
+          <h2>Vamos conversar</h2>
+          <p><a href="mailto:luizotavioongaro@gmail.com">luizotavioongaro@gmail.com</a></p>
+          <p class="links">
+            <a class="botao" href="https://www.linkedin.com/in/luiizong/">LinkedIn</a>
+            <a class="botao" href="https://github.com/lynthz">GitHub</a>
+          </p>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="/src/cidade/main.ts"></script>
+  </body>
+</html>
